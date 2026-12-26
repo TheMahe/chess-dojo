@@ -19,6 +19,8 @@ const nextConfig = {
         root: monorepoRoot,
     },
     transpilePackages: ['@jackstenglein/chess-dojo-common'],
+    // Set only by the Playwright jobs in CI. Code Quality type checks every PR.
+    typescript: { ignoreBuildErrors: process.env.SKIP_BUILD_TYPE_CHECK === 'true' },
     productionBrowserSourceMaps: process.env.ENABLE_SOURCE_MAPS === 'true',
     images: {
         remotePatterns: [
