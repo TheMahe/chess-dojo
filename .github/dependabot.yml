@@ -22,9 +22,23 @@ updates:
       googleapis:
         patterns:
           - "@googleapis/*"
+      # Must stay last: a package joins the first group it matches.
+      minor_and_patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: 'gomod' # See documentation for possible values
     directory: '/backend' # Location of package manifests
     schedule:
       interval: 'monthly'
     open-pull-requests-limit: 20
     target-branch: dev
+    groups:
+      minor_and_patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
