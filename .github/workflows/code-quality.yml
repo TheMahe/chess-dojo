@@ -3,48 +3,51 @@ name: Code Quality
 on:
   - pull_request
 
-jobs:
-  run-quality-check:
-    name: Lint, check formatting and build
-    runs-on: ubuntu-latest
+permissions:
+  contents: read
 
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Check formatting
+            run: |
+              pnpm --dir frontend format:check
+              pnpm --dir common format:check
+              pnpm --dir backend format:check
+          - name: Check types
+            run: |
+              pnpm --dir frontend exec next typegen
+              pnpm --dir frontend lint:types
+          - name: ESLint
+            run: |
+              pnpm --dir frontend exec next typegen
+              pnpm --dir frontend exec eslint . --quiet
+              pnpm --dir common lint
+          - name: Build frontend
+            run: pnpm --dir frontend build
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v6
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
+      - name: Setup
+        uses: ./.github/actions/setup
 
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: pnpm
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}
 
-      - name: Prepare Frontend
-        working-directory: frontend
-        run: pnpm install --frozen-lockfile && npx next typegen
-
-      - name: Format Check Frontend
-        working-directory: frontend
-        run: pnpm format:check
-
-      - name: Format Check Common
-        working-directory: common
-        run: pnpm format:check
-      
-      - name: Format Check Backend
-        working-directory: backend
-        run: pnpm install --frozen-lockfile && pnpm format:check
-
-      - name: Lint Frontend
-        working-directory: frontend
-        run: pnpm lint
-      
-      - name: Lint Common
-        working-directory: common
-        run: pnpm lint
-
-      - name: Build frontend
-        working-directory: frontend
-        run: pnpm build
+  # Keeps the old single check name, so a branch rule that requires it still works.
+  run-quality-check:
+    name: Lint, check formatting and build
+    if: always()
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every check to pass
+        run: test "${{ needs.check.result }}" = success
