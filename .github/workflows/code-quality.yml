@@ -27,7 +27,7 @@ jobs:
           - name: ESLint
             run: |
               pnpm --dir frontend exec next typegen
-              pnpm --dir frontend exec eslint . --quiet
+              pnpm --dir frontend exec eslint . --quiet --concurrency auto
               pnpm --dir common lint
           - name: Build frontend
             run: pnpm --dir frontend build
