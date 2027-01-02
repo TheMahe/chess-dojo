@@ -8,8 +8,8 @@
         "preinstall": "npx only-allow pnpm",
         "test": "vitest run",
         "lint": "eslint .",
-        "format": "prettier src --write",
-        "format:check": "prettier src --check"
+        "format": "prettier src --write --cache",
+        "format:check": "prettier src --check --cache"
     },
     "author": "jackstenglein",
     "license": "MIT",
