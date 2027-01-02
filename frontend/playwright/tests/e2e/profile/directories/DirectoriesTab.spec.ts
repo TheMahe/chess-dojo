@@ -254,10 +254,13 @@ test.describe('Directories', () => {
         );
 
         await page.goto('/profile?view=games');
-        await page.getByTestId('directories-data-grid').getByText('Test').last().click();
+        const grid = page.getByTestId('directories-data-grid');
+        await grid.getByText('Test').last().click();
+        // Opening a folder unmounts Home, which closes a share dialog opened too early.
+        await expect(grid.getByText('Test')).toHaveCount(0);
         await page.getByRole('button', { name: 'Share', exact: true }).click();
         await page.getByRole('checkbox', { name: 'Core' }).check();
-        await page.getByRole('checkbox', { name: 'Game & Profile Review' }).check();
+        await page.getByRole('checkbox', { name: 'Sensei Review' }).check();
 
         await expect(page.getByText('Saving will make this public folder private.')).toBeVisible();
         await page.getByRole('button', { name: 'Save' }).click();
@@ -271,7 +274,7 @@ test.describe('Directories', () => {
 
         await page.getByRole('button', { name: 'Share', exact: true }).click();
         await expect(page.getByRole('checkbox', { name: 'Core' })).toBeChecked();
-        await expect(page.getByRole('checkbox', { name: 'Game & Profile Review' })).toBeChecked();
+        await expect(page.getByRole('checkbox', { name: 'Sensei Review' })).toBeChecked();
         await expect(page.getByRole('checkbox', { name: 'Workshops Tier' })).not.toBeChecked();
     });
 });
