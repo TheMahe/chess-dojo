@@ -20,6 +20,7 @@ import { LiveClassesTab } from '@/components/profile/liveClasses/LiveClassesTab'
 import ResultsTab from '@/components/profile/results/ResultsTab';
 import StatsTab from '@/components/profile/stats/StatsTab';
 import { TrainingPlanTab } from '@/components/profile/trainingPlan/TrainingPlanTab';
+import { WrappedBanner } from '@/components/profile/yearReview/WrappedBanner';
 import { PuzzleStatsTab } from '@/components/puzzles/stats/PuzzleStatsTab';
 import { getConfig } from '@/config';
 import {
@@ -87,6 +88,13 @@ function AuthProfilePage({ currentUser, username }: { currentUser: User; usernam
             updateSearchParams({ view: 'games' });
         }
     }, [isFiles, updateSearchParams]);
+
+    const isOpeningsOnOtherProfile = !currentUserProfile && searchParams.get('view') === 'openings';
+    useEffect(() => {
+        if (isOpeningsOnOtherProfile) {
+            updateSearchParams({ view: 'stats' });
+        }
+    }, [isOpeningsOnOtherProfile, updateSearchParams]);
 
     useEffect(() => {
         if (!currentUserProfile && !request.isSent()) {
@@ -178,6 +186,7 @@ function AuthProfilePage({ currentUser, username }: { currentUser: User; usernam
         >
             <TimelineProvider owner={user.username}>
                 <Box sx={{ gridArea: 'profile', width: '100%', typography: 'body1' }}>
+                    {currentUserProfile ? <WrappedBanner username={currentUser.username} /> : null}
                     <TabContext value={searchParams.get('view') || 'stats'}>
                         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                             <Tabs
@@ -245,12 +254,14 @@ function AuthProfilePage({ currentUser, username }: { currentUser: User; usernam
                                     value='games'
                                     icon={<PawnIcon fontSize='small' />}
                                 />
-                                <ProfileTab
-                                    label='Openings'
-                                    value='openings'
-                                    icon={<AccountTree fontSize='small' />}
-                                    data-testid='profile-tab-openings'
-                                />
+                                {currentUserProfile && (
+                                    <ProfileTab
+                                        label='Openings'
+                                        value='openings'
+                                        icon={<AccountTree fontSize='small' />}
+                                        data-testid='profile-tab-openings'
+                                    />
+                                )}
                                 {showResultsTab && (
                                     <ProfileTab
                                         label={t('tabResults')}
@@ -305,12 +316,11 @@ function AuthProfilePage({ currentUser, username }: { currentUser: User; usernam
                                 />
                             </DirectoryCacheProvider>
                         </TabPanel>
-                        <TabPanel value='openings' sx={{ px: 0, pl: { lg: 1 } }}>
-                            <ProfileOpeningsSection
-                                username={user.username}
-                                isOwnProfile={currentUserProfile}
-                            />
-                        </TabPanel>
+                        {currentUserProfile && (
+                            <TabPanel value='openings' sx={{ px: 0, pl: { lg: 1 } }}>
+                                <ProfileOpeningsSection username={user.username} isOwnProfile />
+                            </TabPanel>
+                        )}
                         <TabPanel value='results' sx={{ px: 0, pl: { lg: 1 } }}>
                             {showResultsTab && <ResultsTab user={user} />}
                         </TabPanel>

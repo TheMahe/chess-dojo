@@ -59,7 +59,6 @@ interface ChessContextType {
     boardRef?: RefObject<HTMLDivElement | null>;
     config?: ChessConfig;
     toggleOrientation?: () => void;
-    keydownMap?: React.RefObject<Record<string, boolean>>;
     slots?: PgnBoardSlots;
     slotProps?: PgnBoardSlotProps;
     orientation?: 'white' | 'black';
@@ -106,6 +105,11 @@ export interface PgnBoardSlotProps {
         hideResult?: boolean;
         /** Keep the result, but leave out the line above it. */
         hideResultDivider?: boolean;
+        /**
+         * Expand only the current line and its immediate sibling variations.
+         * Deeper branches stay collapsed until the user opens them.
+         */
+        collapseDeepVariations?: boolean;
     };
     board?: {
         onMove?: onMoveFunc;
@@ -203,7 +207,6 @@ const PgnBoard = forwardRef<PgnBoardApi, PgnBoardProps>(
             id: string;
         }>();
         const [orientation, setOrientation] = useState(game?.orientation || startOrientation);
-        const keydownMap = useRef<Record<string, boolean>>({});
         const solitaire = useSolitaireChess(chess, board);
         const addEngineMoveRef = useRef<(() => void) | null>(null);
 
@@ -296,7 +299,6 @@ const PgnBoard = forwardRef<PgnBoardApi, PgnBoardProps>(
                     showElapsedMoveTimes,
                 },
                 toggleOrientation,
-                keydownMap,
                 slots,
                 slotProps: {
                     ...slotProps,
@@ -321,7 +323,6 @@ const PgnBoard = forwardRef<PgnBoardApi, PgnBoardProps>(
                 allowDeleteBefore,
                 orientation,
                 toggleOrientation,
-                keydownMap,
                 slots,
                 slotProps,
                 disableTakebacks,

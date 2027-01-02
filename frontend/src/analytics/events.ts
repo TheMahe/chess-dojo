@@ -63,6 +63,12 @@ export enum EventType {
     WcShare = 'wc_share',
     WcOfferClick = 'wc_offer_click',
 
+    // Dojo Wrapped and the postmortem share card
+    PostmortemShare = 'postmortem_share',
+    WrappedOpen = 'wrapped_open',
+    WrappedComplete = 'wrapped_complete',
+    WrappedEntryClick = 'wrapped_entry_click',
+
     // Dojo Rush landing page
     RushDemoStart = 'rush_demo_start',
     RushDemoFinish = 'rush_demo_finish',
@@ -90,6 +96,10 @@ export enum EventType {
     VideoComplete = 'video_complete',
     ViewItemList = 'view_item_list',
     SelectItem = 'select_item',
+
+    // January Starter Cohort promotion
+    JanuaryView = 'january_view',
+    JanuaryCta = 'january_cta',
 
     // Upsell
     ViewUpsellDialog = 'view_upsell_dialog',
