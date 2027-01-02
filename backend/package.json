@@ -60,8 +60,8 @@
         "deploy:simple:notifyService": "serverless notifyService deploy --stage simple",
         "deploy:simple:directoryService": "serverless directoryService deploy --stage simple",
         "test": "vitest run",
-        "format": "prettier **/*.ts --write",
-        "format:check": "prettier **/*.ts --check",
+        "format": "prettier **/*.ts --write --cache",
+        "format:check": "prettier **/*.ts --check --cache",
         "wc-live:local": "esbuild wcLiveService/localServer.ts --bundle --platform=node --format=cjs --log-level=warning --outfile=node_modules/.cache/wc-live-local.cjs && node node_modules/.cache/wc-live-local.cjs"
     }
 }

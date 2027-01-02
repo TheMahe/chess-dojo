@@ -27,8 +27,8 @@
         "lint:fix": "eslint --fix .",
         "lint:types": "tsc --noEmit",
         "lint:types:watch": "tsc --noEmit --watch",
-        "format": "prettier src playwright --write",
-        "format:check": "prettier src playwright --check",
+        "format": "prettier src playwright --write --cache",
+        "format:check": "prettier src playwright --check --cache",
         "docs": "pnpm docs:build && pnpm docs:serve",
         "docs:serve": "serve -l 8080 docs",
         "docs:build": "typedoc"
