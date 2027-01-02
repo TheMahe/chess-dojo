@@ -24,6 +24,7 @@
         "test:playwright": "playwright test --config=playwright/playwright.config.ts",
         "test:playwright:ui": "playwright test --config=playwright/playwright.config.ts --ui",
         "lint": "pnpm lint:types && eslint . --quiet",
+        "lint:cached": "pnpm lint:types && eslint . --quiet --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
         "lint:fix": "eslint --fix .",
         "lint:types": "tsc --noEmit",
         "lint:types:watch": "tsc --noEmit --watch",

@@ -52,6 +52,8 @@ You can read more about setting up Playwright and our specific structure [here](
 
 You can run just the unit tests with `npm run test:unit`.
 
+While you work, `npm run lint:cached` only lints files that changed since its last run. It can miss a lint error in an unchanged file when a type it imports has changed, so run the full `npm run lint` before you open a pull request.
+
 ## Backend Development
 
 For historical reasons, our backend is deployed using V3 of the [serverless framework](https://www.serverless.com/). This is an unfortunate piece of technical debt that we hope to eventually migrate to AWS CDK (if some brave soul wants to work on this, that would be greatly appreciated). Serverless can be quite difficult to deploy because it does not handle dependencies between some types of resources correctly. When first bootstrapping everything, it sometimes requires commenting out some resources, deploying, uncommenting the resources and deploying again. To deploy your own version of the backend, follow the instructions in `backend/README.md`.
