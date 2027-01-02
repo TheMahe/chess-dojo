@@ -107,6 +107,11 @@ functions:
     iamRoleStatements:
       - Effect: Allow
         Action:
+          - secretsmanager:GetSecretValue
+        Resource:
+          - arn:aws:secretsmanager:${aws:region}:${aws:accountId}:secret:chess-dojo-${sls:stage}-lichessApiToken-*
+      - Effect: Allow
+        Action:
           - dynamodb:UpdateItem
           - dynamodb:GetItem
         Resource: ${param:UsersTableArn}
@@ -330,6 +335,24 @@ functions:
         Action:
           - dynamodb:GetItem
           - dynamodb:UpdateItem
+        Resource: ${param:UsersTableArn}
+
+  adminListRoles:
+    handler: admin/roles/list/main.go
+    timeout: 28
+    memorySize: 1024
+    events:
+      - httpApi:
+          path: /admin/roles
+          method: get
+          authorizer:
+            type: jwt
+            id: ${param:apiAuthorizer}
+    iamRoleStatements:
+      - Effect: Allow
+        Action:
+          - dynamodb:GetItem
+          - dynamodb:Scan
         Resource: ${param:UsersTableArn}
 
   getByDiscordId:
@@ -667,6 +690,11 @@ functions:
         Action:
           - lambda:InvokeFunction
         Resource: arn:aws:lambda:${aws:region}:${aws:accountId}:function:chess-dojo-users-${sls:stage}-updateRatings
+      - Effect: Allow
+        Action:
+          - secretsmanager:GetSecretValue
+        Resource:
+          - arn:aws:secretsmanager:${aws:region}:${aws:accountId}:secret:chess-dojo-${sls:stage}-lichessApiToken-*
 
   updateStatistics:
     handler: statistics/update/main.go

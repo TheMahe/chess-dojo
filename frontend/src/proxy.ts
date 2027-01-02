@@ -64,10 +64,13 @@ const publicPaths = [
     /^\/clubs$/,
     /^\/games\/.*\/.*$/,
     /^\/profile\/.*\/postmortem\/.*$/,
+    /^\/profile\/.*\/wrapped\/.*$/,
+    /^\/wrapped$/,
     /^\/calendar.*$/,
     /^\/world-championship$/,
     /^\/world-championship\/live$/,
     /^\/live-classes$/,
+    /^\/daily$/,
     /^\/class$/,
     /^\/rush$/,
     /^\/tactics$/,
@@ -104,6 +107,11 @@ export const legacyRoutes = [
     { oldPath: '/material/ratings', newPath: '/learn/ratings' },
     { oldPath: '/classes', newPath: '/class' },
 ];
+
+/** Short links for campaigns. Unlike legacyRoutes, these keep the query string so UTM tags survive. */
+const campaignRoutes: Record<string, string> = {
+    '/january': '/live-classes',
+};
 
 export async function proxy(request: NextRequest) {
     // next-intl answers a non-default locale with a redirect and the default
@@ -155,6 +163,13 @@ export async function proxy(request: NextRequest) {
     } catch (error) {
         logger.error?.('failed to choose Cross-Origin-Embedder-Policy', error);
         response.headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+    }
+
+    const campaignTarget = campaignRoutes[pathname];
+    if (campaignTarget) {
+        const target = new URL(buildPath(locale, campaignTarget), request.url);
+        target.search = request.nextUrl.search;
+        return forwardIntlHeaders(NextResponse.redirect(target));
     }
 
     for (const path of publicPaths) {

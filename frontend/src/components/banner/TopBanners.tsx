@@ -1,4 +1,5 @@
 import { AuthStatus, useAuth } from '@/auth/Auth';
+import { JanuaryBanner } from '@/components/january/JanuaryBanner';
 import { isFree } from '@/database/user';
 import {
     isSiteContentAdmin,
@@ -7,6 +8,7 @@ import {
 import { Box } from '@mui/material';
 import { useEffect, useRef } from 'react';
 import { SiteBanners } from './SiteBanners';
+import { useIsBannerFreePage } from './useIsBannerFreePage';
 
 /**
  * The live banners, right under the navbar's menu row on every page: a member's
@@ -18,6 +20,8 @@ import { SiteBanners } from './SiteBanners';
  */
 export function TopBanners() {
     const auth = useAuth();
+    // Also while sign-in is being checked, or a banner would flash by.
+    const hidden = useIsBannerFreePage() && auth.status !== AuthStatus.Authenticated;
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -49,7 +53,12 @@ export function TopBanners() {
 
     return (
         <Box ref={ref} data-testid='top-banners'>
-            {banners}
+            {!hidden && (
+                <>
+                    <JanuaryBanner />
+                    {banners}
+                </>
+            )}
         </Box>
     );
 }
