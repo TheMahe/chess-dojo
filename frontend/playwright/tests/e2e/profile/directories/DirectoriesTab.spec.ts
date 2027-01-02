@@ -254,7 +254,10 @@ test.describe('Directories', () => {
         );
 
         await page.goto('/profile?view=games');
-        await page.getByTestId('directories-data-grid').getByText('Test').last().click();
+        const grid = page.getByTestId('directories-data-grid');
+        await grid.getByText('Test').last().click();
+        // Opening a folder unmounts Home, which closes a share dialog opened too early.
+        await expect(grid.getByText('Test')).toHaveCount(0);
         await page.getByRole('button', { name: 'Share', exact: true }).click();
         await page.getByRole('checkbox', { name: 'Core' }).check();
         await page.getByRole('checkbox', { name: 'Sensei Review' }).check();
