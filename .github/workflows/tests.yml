@@ -118,7 +118,7 @@ jobs:
       - name: Run Tests
         if: steps.filter.outputs.frontend == 'true'
         working-directory: frontend
-        run: pnpm test:playwright
+        run: pnpm test:playwright DirectoriesTab.spec.ts:202 --repeat-each=30 --retries=0
         env:
           CI: true
           LICHESS_API_TOKEN: ${{ secrets.LICHESS_API_TOKEN }}

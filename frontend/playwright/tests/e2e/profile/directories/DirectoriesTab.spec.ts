@@ -275,3 +275,4 @@ test.describe('Directories', () => {
         await expect(page.getByRole('checkbox', { name: 'Workshops Tier' })).not.toBeChecked();
     });
 });
+
